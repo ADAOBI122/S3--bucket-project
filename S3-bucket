@@ -1,0 +1,87 @@
+# AWS S3 Setup Documentation
+
+## Overview
+This document explains the step-by-step process used to successfully set up an Amazon S3 bucket, upload content,
+ and configure public access permissions.
+
+---
+
+## Step (a): Create an S3 Bucket with a Unique Name
+
+### 1. Sign in to AWS Console
+- Open the AWS Management Console.
+- Navigate to the **S3 (Simple Storage Service)** dashboard.
+
+### 2. Create Bucket
+- Click on **"Create bucket"**.
+- Enter a **globally unique bucket name**.
+  - Example: `my-project-bucket-name-2026`
+- Select a region (e.g., `us-east-2` or closest to your location).
+
+### 3. Configure Bucket Settings
+- Leave default settings for most configurations.
+- Under **"Object Ownership"**, keep ACLs disabled (recommended).
+- Under **"Block Public Access settings"**:
+  - Uncheck **"Block all public access"** (important for public access).
+  - Acknowledge the warning prompt.
+  - But leave "Block Public Access settings" checked if you want your data private.
+
+### 4. Create the Bucket
+- Click **"Create bucket"**.
+- Confirm that the bucket appears in your S3 dashboard.
+
+---
+
+## Step (b): Upload an Image or HTML File
+
+### 1. Open the Bucket
+- Click on the bucket name you just created.
+
+### 2. Upload File
+- Click **"Upload"**.
+- Click **"Add files"** and select:
+  - An image (e.g., `.jpg`, `.png`) OR
+  - A simple HTML file (e.g., `index.html`)
+
+### 3. Configure Upload Settings
+- Scroll down to **Permissions**.
+- Ensure the file can be publicly accessed:
+  - Either keep default and adjust later OR
+  - Enable public-read access if available.
+
+### 4. Complete Upload
+- Click **"Upload"**.
+- Wait for upload confirmation.
+
+---
+
+## Step (c): Make the Bucket Publicly Accessible
+
+### 1. Edit Bucket Policy
+- Go to the **"Permissions"** tab inside your bucket.
+- Scroll to **Bucket Policy** and click **"Edit"**.
+
+### 2. Add Public Access Policy
+Paste the following JSON policy:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadAccess",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::my-project-bucket-name-2026/*"
+    }
+  ]
+}
+Replace YOUR-BUCKET-NAME and save changes .
+
+6. Access Your Website
+click on the file you uploaded
+
+Go to Properties → copy object url to paste in browser check if its accessible 
+
+ Your site should be live!
